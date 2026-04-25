@@ -9,7 +9,14 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
 # Importar todos los ViewSets
-from usuarios.views import EstadoUsuarioViewSet, UsuarioViewSet, BitacoraViewSet
+from usuarios.views import (
+    EstadoUsuarioViewSet,
+    UsuarioViewSet,
+    BitacoraViewSet,
+    RegisterView,
+    LoginView,
+    LogoutView,
+)
 from empleados.views import (
     TipoContratoViewSet, TurnoViewSet, EstadoCivilViewSet,
     NacionalidadViewSet, RolViewSet, EmpleadoViewSet
@@ -82,6 +89,9 @@ router.register(r'factura', FacturaViewSet, basename='factura')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/auth/register/', RegisterView.as_view(), name='register'),
+    path('api/auth/login/', LoginView.as_view(), name='login'),
+    path('api/auth/logout/', LogoutView.as_view(), name='logout'),
     path('api/', include(router.urls)),
     path('api-auth/', include('rest_framework.urls')),
 ]
